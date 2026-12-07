@@ -1,0 +1,31 @@
+# Mixed-Strategy Nash Equilibrium in Fast Bowling: Full vs. Short Deliveries
+
+Replication package and formal proofs for the MBA Game Theory term paper examining fast bowlers' length choices (**Full** vs. **Short**) against batters' footwork (**Front foot** vs. **Back foot**) as a simultaneous-move zero-sum game.
+
+## Repository Contents
+
+| Path | Description |
+|---|---|
+| `paper/term_paper.pdf` | Compiled MBA term paper (core 3-page algebraic model & solution + empirical appendix + attached code) |
+| `paper/term_paper.typ` | Typst source file for the paper |
+| `lean/BowlingMSNE.lean` | Standalone Lean 4 formal verification of Results 1–4 (zero external dependencies, zero calculus, zero `sorry`) |
+| `analysis/simple_msne_analysis.py` | Pure-Python empirical analysis using only averages, percentages, and standard two-sample $z$-tests |
+| `cleaned_txt/` | Cleaned ESPNcricinfo ball-by-ball commentary for 18 international Test matches (34,464 deliveries) |
+
+## Quick Reproduction
+
+### 1. Run the Empirical Analysis (Python 3, standard library only)
+```bash
+python3 analysis/simple_msne_analysis.py
+```
+
+### 2. Verify All Mathematical Theorems in Lean 4
+```bash
+lean lean/BowlingMSNE.lean
+```
+*(Verified cleanly with Lean 4.36.0 — exit code 0, zero warnings, zero `sorry`.)*
+
+### 3. Recompile the Paper PDF (Typst)
+```bash
+typst compile --root . paper/term_paper.typ paper/term_paper.pdf
+```

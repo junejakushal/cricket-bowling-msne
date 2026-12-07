@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Exclude raw source archives and earlier non-MBA drafts
+original_pdfs/
+raw_txt/
+analysis/analyze_bowling_msne.py
+analysis/outputs/
+paper/term_paper_draft.md
+paper/term_paper_final.md
