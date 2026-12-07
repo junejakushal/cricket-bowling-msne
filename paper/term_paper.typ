@@ -37,11 +37,12 @@
     Mixed-Strategy Nash Equilibrium in Fast Bowling:\ Full vs. Short Deliveries
   ]
   #v(0.35em)
-  #text(size: 10pt)[
-    Game Theory Term Paper #h(0.6em) | #h(0.6em) Group Members: _[Add Names Here]_
+  #text(size: 9.8pt)[
+    *Submitted by:* Aditi Choudhary (B25059), Kushal Juneja (B25079), Ayush Anand (B25173) \
+    *Submitted to:* Prof. Sumit Sarkar #h(0.5em) | #h(0.5em) Game Theory Term Paper, XLRI
   ]
 ]
-#v(0.4em)
+#v(0.35em)
 
 = Introduction
 

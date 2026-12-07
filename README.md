@@ -1,5 +1,8 @@
 # Mixed-Strategy Nash Equilibrium in Fast Bowling: Full vs. Short Deliveries
 
+**Authors:** Aditi Choudhary (`B25059`), Kushal Juneja (`B25079`), Ayush Anand (`B25173`)  
+**Faculty Guide:** Prof. Sumit Sarkar (Game Theory, XLRI)
+
 Replication package and formal proofs for the MBA Game Theory term paper examining fast bowlers' length choices (**Full** vs. **Short**) against batters' footwork (**Front foot** vs. **Back foot**) as a simultaneous-move zero-sum game.
 
 ## Repository Contents
