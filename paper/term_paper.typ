@@ -148,7 +148,7 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
 
 #pagebreak()
 
-#heading(numbering: none)[Appendix A: Simple Empirical Check & Replication Package]
+#heading(numbering: none)[Appendix: Simple Empirical Check & Replication Package]
 
 _Optional empirical supplement (kept separate from the core 3-page algebraic paper). All checks use only sample averages, percentages, and the standard two-sample $z$-test ($|z| >= 1.96$ for 5% significance) via `analysis/simple_msne_analysis.py`._
 
@@ -222,40 +222,4 @@ _Optional empirical supplement (kept separate from the core 3-page algebraic pap
       #text(size: 7.5pt)[Scan for GitHub Repo]
     ],
   )
-]
-
-#pagebreak()
-
-#heading(numbering: none)[Appendix B: Python Empirical Analysis Code]
-#text(size: 9pt, style: "italic")[
-  Source file: `analysis/simple_msne_analysis.py` — also available at #link("https://github.com/junejakushal/cricket-bowling-msne/blob/main/analysis/simple_msne_analysis.py")[github.com/junejakushal/cricket-bowling-msne].
-]
-#v(0.2em)
-#block(
-  width: 100%,
-  stroke: 0.5pt + black,
-  inset: 7pt,
-  breakable: true,
-)[
-  #set text(size: 7pt, fill: black)
-  #set par(leading: 0.45em)
-  #raw(read("../analysis/simple_msne_analysis.py"), block: true)
-]
-
-#pagebreak()
-
-#heading(numbering: none)[Appendix C: Lean 4 Machine-Verified Proofs]
-#text(size: 9pt, style: "italic")[
-  Source file: `lean/BowlingMSNE.lean` (verified with Lean 4.36.0, zero warnings, zero `sorry`) — also available at #link("https://github.com/junejakushal/cricket-bowling-msne/blob/main/lean/BowlingMSNE.lean")[github.com/junejakushal/cricket-bowling-msne].
-]
-#v(0.2em)
-#block(
-  width: 100%,
-  stroke: 0.5pt + black,
-  inset: 7pt,
-  breakable: true,
-)[
-  #set text(size: 6.8pt, fill: black)
-  #set par(leading: 0.43em)
-  #raw(read("../lean/BowlingMSNE.lean"), block: true)
 ]
