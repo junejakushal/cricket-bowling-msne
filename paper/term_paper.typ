@@ -1,20 +1,14 @@
 #set page(
   paper: "a4",
-  margin: (x: 0.85in, y: 0.82in),
+  margin: (x: 0.9in, y: 0.85in),
   numbering: "1",
   number-align: center,
-  header: context {
-    if counter(page).get().first() > 1 {
-      set text(size: 8.5pt, fill: luma(110))
-      [Mixed-Strategy Nash Equilibrium in Fast Bowling #h(1fr) Game Theory Term Paper]
-    }
-  },
 )
 
 #set text(
   font: "Libertinus Serif",
   size: 10.5pt,
-  fill: luma(25),
+  fill: black,
 )
 
 #set par(
@@ -25,40 +19,25 @@
 
 #set heading(numbering: "1.")
 #show heading.where(level: 1): it => {
-  v(0.7em, weak: true)
-  set text(size: 12.5pt, weight: "bold", fill: rgb("#1b365d"))
-  block(below: 0.45em)[
-    #it
-    #v(-0.35em)
-    #line(length: 100%, stroke: 0.5pt + rgb("#cbd5e1"))
-  ]
+  v(0.75em, weak: true)
+  set text(size: 12pt, weight: "bold", fill: black)
+  block(below: 0.45em, it)
 }
 #show heading.where(level: 2): it => {
-  v(0.45em, weak: true)
-  set text(size: 10.8pt, weight: "bold", fill: luma(35))
+  v(0.5em, weak: true)
+  set text(size: 10.5pt, weight: "bold", fill: black)
   block(below: 0.35em, it)
 }
 
-#let result-box(title, body) = {
-  block(
-    width: 100%,
-    fill: rgb("#f8fafc"),
-    stroke: (left: 2.5pt + rgb("#1b365d"), rest: 0.4pt + rgb("#e2e8f0")),
-    inset: (x: 10pt, y: 8pt),
-    radius: (right: 3pt),
-    breakable: true,
-  )[
-    #text(weight: "bold", fill: rgb("#1b365d"))[#title.] #body
-  ]
-}
+#show link: underline
 
 // Title block
 #align(center)[
-  #text(size: 16pt, weight: "bold", fill: rgb("#1b365d"))[
+  #text(size: 14.5pt, weight: "bold")[
     Mixed-Strategy Nash Equilibrium in Fast Bowling:\ Full vs. Short Deliveries
   ]
   #v(0.35em)
-  #text(size: 10pt, fill: luma(80))[
+  #text(size: 10pt)[
     Game Theory Term Paper #h(0.6em) | #h(0.6em) Group Members: _[Add Names Here]_
   ]
 ]
@@ -89,9 +68,8 @@ Let the four symbolic net payoffs to the Batter be $a, b, c, d$, where $a = r_a 
   #table(
     columns: (auto, 115pt, 115pt),
     align: center + horizon,
-    inset: 7pt,
-    stroke: 0.6pt + rgb("#94a3b8"),
-    fill: (x, y) => if y == 0 or x == 0 { rgb("#f1f5f9") } else { white },
+    inset: 6.5pt,
+    stroke: 0.5pt + black,
     [*Bowler #sym.backslash Batter*], [*Front foot* (prob $q$)], [*Back foot* (prob $1 - q$)],
     [*Full* (prob $p$)], [$(-a, space a)$], [$(-b, space b)$],
     [*Short* (prob $1 - p$)], [$(-c, space c)$], [$(-d, space d)$],
@@ -108,13 +86,13 @@ $ U_"Bowler" (p^*, q^*) >= U_"Bowler" (p', q^*) quad forall p' in [0, 1], #h(1.5
 Anticipating the length correctly yields higher net runs than being caught on the wrong foot, and the bowler always prefers to outguess the batter:
 $ ("A1") space a > b, #h(1.4em) ("A2") space d > c, #h(1.4em) ("A3") space a > c, #h(1.4em) ("A4") space d > b. $
 
+#pagebreak()
+
 = Solving the Game
 
 Let $D equiv (a - b) + (d - c)$. By (A1) and (A2), both $(a - b) > 0$ and $(d - c) > 0$, so $D > 0$.
 
-#result-box("Result 1 (No Pure-Strategy Nash Equilibrium)")[
-  Under (A1)–(A4), no pure-strategy Nash equilibrium exists.
-]
+*Result 1 (No Pure-Strategy Nash Equilibrium).* _Under (A1)–(A4), no pure-strategy Nash equilibrium exists._
 
 *Proof.* Every pure strategy pair admits a strictly profitable unilateral deviation:
 - At *(Full, Front):* since $a > c$ (so $-c > -a$), the Bowler strictly gains by switching to Short.
@@ -122,10 +100,8 @@ Let $D equiv (a - b) + (d - c)$. By (A1) and (A2), both $(a - b) > 0$ and $(d - 
 - At *(Short, Back):* since $d > b$ (so $-b > -d$), the Bowler strictly gains by switching to Full.
 - At *(Full, Back):* since $a > b$, the Batter strictly gains by switching to Front foot. #h(1fr) $qed$
 
-#result-box("Result 2 (Unique Mixed-Strategy Nash Equilibrium)")[
-  Under (A1)–(A4), the unique Nash equilibrium $(p^*, q^*) in (0, 1)^2$ and Batter's equilibrium payoff $v^*$ are:
-  $ p^* = (d - c) / D, #h(2em) q^* = (d - b) / D, #h(2em) v^* = (a d - b c) / D. $
-]
+*Result 2 (Unique Mixed-Strategy Nash Equilibrium).* _Under (A1)–(A4), the unique Nash equilibrium $(p^*, q^*) in (0, 1)^2$ and Batter's equilibrium payoff $v^*$ are:_
+$ p^* = (d - c) / D, #h(2em) q^* = (d - b) / D, #h(2em) v^* = (a d - b c) / D. $
 
 *Proof.*
 _Step 1 (Indifference Conditions)._ For the Batter to mix strictly between Front and Back foot, both stances must yield the same expected payoff:
@@ -144,12 +120,10 @@ Thus the Bowler's best response is $p = 0$ if $q > q^*$, $p = 1$ if $q < q^*$, a
 
 _Step 3 (Game Value)._ Substituting $p = p^*$ into $U_"Batter"$ gives $v^* = p^* b + (1 - p^*) d = (a d - b c) / D$ (and Bowler payoff $-v^*$). #h(1fr) $qed$
 
-#result-box("Result 3 (Counterintuitive Effectiveness Effect — Pure Algebra)")[
-  Suppose the Bowler improves their *Full* delivery so that the Batter's payoff drops by $alpha >= 0$ when prepared ($a' = a - alpha$) and by $beta >= 0$ when caught back ($b' = b - beta$), while $c$ and $d$ remain unchanged (preserving A1–A4, so $D' = D + (beta - alpha) > 0$). Then:
-  1. $p'^* < p^* <==> beta > alpha$.
-  2. If $alpha = 0$ and $beta > 0$ (pure surprise improvement), then $q'^* > q^*$.
-  3. Whenever $alpha, beta >= 0$ with $alpha + beta > 0$, we have $v'^* < v^*$ (the Bowler strictly gains overall).
-]
+*Result 3 (Counterintuitive Effectiveness Effect — Pure Algebra).* _Suppose the Bowler improves their Full delivery so that the Batter's payoff drops by $alpha >= 0$ when prepared ($a' = a - alpha$) and by $beta >= 0$ when caught back ($b' = b - beta$), while $c$ and $d$ remain unchanged (preserving A1–A4, so $D' = D + (beta - alpha) > 0$). Then:_
+1. $p'^* < p^* <==> beta > alpha$.
+2. _If $alpha = 0$ and $beta > 0$ (pure surprise improvement), then $q'^* > q^*$._
+3. _Whenever $alpha, beta >= 0$ with $alpha + beta > 0$, we have $v'^* < v^*$ (the Bowler strictly gains overall)._
 
 *Proof.* Subtracting equilibrium expressions directly (without calculus):
 1. Since $d - c > 0$ and $D D' > 0$:
@@ -162,14 +136,10 @@ _Step 3 (Game Value)._ Substituting $p = p^*$ into $U_"Batter"$ gives $v^* = p^*
    $ v'^* - v^* = (p'^* - p^*)(a - c) - p'^* alpha = -((d - c)[beta(a - c) + alpha(d - b)]) / (D D') < 0 $
    since $d - c > 0$, $a - c > 0$, $d - b > 0$, and $alpha, beta >= 0$ with $alpha + beta > 0$. Thus $-v'^* > -v^*$. #h(1fr) $qed$
 
-#result-box("Result 4 (Effect of Match Context / Wicket Value V)")[
-  Writing $a - b = R_F + V W_F$ and $d - c = R_S + V W_S$ (where $R_F = r_a - r_b, R_S = r_d - r_c$ are run gains of guessing right and $W_F = w_b - w_a, W_S = w_c - w_d$ are extra wicket risks of guessing wrong), raising the wicket value from $V$ to $V' > V$ raises $p^*$ if and only if $W_S R_F > W_F R_S$:
-  $ p^*(V') - p^*(V) = ((V' - V)(W_S R_F - W_F R_S)) / (D(V') D(V)). $
-]
+*Result 4 (Effect of Match Context / Wicket Value $V$).* _Writing $a - b = R_F + V W_F$ and $d - c = R_S + V W_S$ (where $R_F = r_a - r_b, R_S = r_d - r_c$ are run gains of guessing right and $W_F = w_b - w_a, W_S = w_c - w_d$ are extra wicket risks of guessing wrong), raising the wicket value from $V$ to $V' > V$ raises $p^*$ if and only if $W_S R_F > W_F R_S$:_
+$ p^*(V') - p^*(V) = ((V' - V)(W_S R_F - W_F R_S)) / (D(V') D(V)). $
 
-#text(size: 9pt, style: "italic", fill: luma(85))[
-  Note: Results 1–4 have been formally machine-verified with zero gaps in Lean 4 (`lean/BowlingMSNE.lean`).
-]
+_Note: Results 1–4 have been formally machine-verified in Lean 4 (`lean/BowlingMSNE.lean`)._
 
 = Interpretation of the Results
 
@@ -179,9 +149,7 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
 
 #heading(numbering: none)[Appendix A: Simple Empirical Check & Replication Package]
 
-#text(size: 9pt, style: "italic", fill: luma(80))[
-  Optional empirical supplement (kept separate from the core 3-page algebraic paper). All checks use only sample averages, percentages, and the standard two-sample $z$-test ($|z| >= 1.96$ for 5% significance) via `analysis/simple_msne_analysis.py`.
-]
+_Optional empirical supplement (kept separate from the core 3-page algebraic paper). All checks use only sample averages, percentages, and the standard two-sample $z$-test ($|z| >= 1.96$ for 5% significance) via `analysis/simple_msne_analysis.py`._
 
 *Dataset.* We parsed 18 international Test matches from ESPNcricinfo ball-by-ball commentary (`cleaned_txt/`, 34,464 deliveries). Filtering out spinners yields 22,207 pace-bowler deliveries across 32 fast bowlers, of which *9,968* are clearly described by length: *4,774 Full (47.9%)* and *5,194 Short (52.1%)*.
 
@@ -191,9 +159,8 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
   #table(
     columns: (auto, auto, auto, auto, auto, auto),
     align: (left, center, right, right, right, right),
-    inset: 5.5pt,
-    stroke: 0.5pt + rgb("#cbd5e1"),
-    fill: (x, y) => if y == 0 { rgb("#f1f5f9") } else { white },
+    inset: 5pt,
+    stroke: 0.5pt + black,
     [*Cell (Bowler, Batter)*], [*Symbol*], [*Balls ($n$)*], [*Runs/Ball ($r$)*], [*Wicket % ($w$)*], [*Net $r - 25 w$*],
     [(Full, Front)], [$a$], [850], [0.875], [1.53%], [$+0.493$],
     [(Full, Back)], [$b$], [60], [0.850], [10.00%], [$-1.650$],
@@ -218,8 +185,7 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
     columns: (auto, auto, auto, auto, auto, auto, auto),
     align: (left, right, right, right, right, right, center),
     inset: 4.5pt,
-    stroke: 0.5pt + rgb("#cbd5e1"),
-    fill: (x, y) => if y == 0 { rgb("#f1f5f9") } else { white },
+    stroke: 0.5pt + black,
     [*Selected Bowler*], [*$N$*], [*Full %*], [*$z$(Payoff Eq.)*], [*$Pr("Full"|"Full")$*], [*$Pr("Full"|"Short")$*], [*Unpredictable?*],
     [Anderson], [833], [52.0%], [$+0.26$], [0.549], [0.510], [Yes ($z=+1.07$)],
     [Cummins], [517], [39.3%], [$+1.79$], [0.405], [0.388], [Yes ($z=+0.37$)],
@@ -234,9 +200,7 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
 #v(0.25em)
 #block(
   width: 100%,
-  fill: rgb("#f8fafc"),
-  stroke: 0.8pt + rgb("#cbd5e1"),
-  radius: 4pt,
+  stroke: 0.5pt + black,
   inset: 8pt,
 )[
   #grid(
@@ -244,21 +208,17 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
     gutter: 12pt,
     align: (left + horizon, center + horizon),
     [
-      #text(weight: "bold", size: 10pt, fill: rgb("#1b365d"))[Public GitHub Repository & Replication Files]
+      *Public GitHub Repository & Replication Files*
       #v(0.2em)
       #set text(size: 9pt)
       All cleaned ball-by-ball `.txt` commentary datasets (`cleaned_txt/`), the Python empirical analysis script (`analysis/simple_msne_analysis.py`), the Lean 4 formal proofs (`lean/BowlingMSNE.lean`), and the Typst source (`paper/term_paper.typ`) can be accessed directly either by clicking the link below or by scanning the QR code:
       #v(0.25em)
-      #text(fill: rgb("#1d4ed8"), weight: "semibold")[
-        #link("https://github.com/junejakushal/cricket-bowling-msne")[https://github.com/junejakushal/cricket-bowling-msne]
-      ]
+      #link("https://github.com/junejakushal/cricket-bowling-msne")[https://github.com/junejakushal/cricket-bowling-msne]
     ],
     [
-      #box(stroke: 0.5pt + rgb("#cbd5e1"), inset: 2pt, fill: white)[
-        #image("repo_qr.svg", width: 2.1cm)
-      ]
+      #image("repo_qr.svg", width: 2.1cm)
       #v(-0.15em)
-      #text(size: 7.5pt, fill: luma(90))[Scan for GitHub Repo]
+      #text(size: 7.5pt)[Scan for GitHub Repo]
     ],
   )
 ]
@@ -266,39 +226,35 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
 #pagebreak()
 
 #heading(numbering: none)[Appendix B: Python Empirical Analysis Code]
-#text(size: 8.5pt, style: "italic", fill: luma(85))[
+#text(size: 9pt, style: "italic")[
   Source file: `analysis/simple_msne_analysis.py` — also available at #link("https://github.com/junejakushal/cricket-bowling-msne/blob/main/analysis/simple_msne_analysis.py")[github.com/junejakushal/cricket-bowling-msne].
 ]
 #v(0.2em)
 #block(
   width: 100%,
-  fill: rgb("#f8fafc"),
-  stroke: 0.5pt + rgb("#cbd5e1"),
-  radius: 3pt,
+  stroke: 0.5pt + black,
   inset: 7pt,
   breakable: true,
 )[
-  #set text(size: 7pt)
+  #set text(size: 7pt, fill: black)
   #set par(leading: 0.45em)
-  #raw(read("../analysis/simple_msne_analysis.py"), lang: "python", block: true)
+  #raw(read("../analysis/simple_msne_analysis.py"), block: true)
 ]
 
 #pagebreak()
 
 #heading(numbering: none)[Appendix C: Lean 4 Machine-Verified Proofs]
-#text(size: 8.5pt, style: "italic", fill: luma(85))[
+#text(size: 9pt, style: "italic")[
   Source file: `lean/BowlingMSNE.lean` (verified with Lean 4.36.0, zero warnings, zero `sorry`) — also available at #link("https://github.com/junejakushal/cricket-bowling-msne/blob/main/lean/BowlingMSNE.lean")[github.com/junejakushal/cricket-bowling-msne].
 ]
 #v(0.2em)
 #block(
   width: 100%,
-  fill: rgb("#f8fafc"),
-  stroke: 0.5pt + rgb("#cbd5e1"),
-  radius: 3pt,
+  stroke: 0.5pt + black,
   inset: 7pt,
   breakable: true,
 )[
-  #set text(size: 6.8pt)
+  #set text(size: 6.8pt, fill: black)
   #set par(leading: 0.43em)
   #raw(read("../lean/BowlingMSNE.lean"), block: true)
 ]
