@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="295" viewBox="0 0 760 295">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="207.5" y="22" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="12.5" font-weight="bold" fill="#000">(a) Wicket Rate: Matched vs. Mismatched</text>
+<line x1="55" y1="42" x2="55" y2="232" stroke="#000" stroke-width="1"/>
+<line x1="55" y1="232" x2="360" y2="232" stroke="#000" stroke-width="1"/>
+<line x1="51" y1="232.0" x2="55" y2="232.0" stroke="#000" stroke-width="0.9"/>
+<text x="47" y="235.5" text-anchor="end" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">0%</text>
+<line x1="51" y1="184.5" x2="55" y2="184.5" stroke="#000" stroke-width="0.9"/>
+<line x1="55" y1="184.5" x2="360" y2="184.5" stroke="#000" stroke-width="0.35" stroke-dasharray="2,3"/>
+<text x="47" y="188.0" text-anchor="end" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">3%</text>
+<line x1="51" y1="137.0" x2="55" y2="137.0" stroke="#000" stroke-width="0.9"/>
+<line x1="55" y1="137.0" x2="360" y2="137.0" stroke="#000" stroke-width="0.35" stroke-dasharray="2,3"/>
+<text x="47" y="140.5" text-anchor="end" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">6%</text>
+<line x1="51" y1="89.5" x2="55" y2="89.5" stroke="#000" stroke-width="0.9"/>
+<line x1="55" y1="89.5" x2="360" y2="89.5" stroke="#000" stroke-width="0.35" stroke-dasharray="2,3"/>
+<text x="47" y="93.0" text-anchor="end" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">9%</text>
+<line x1="51" y1="42.0" x2="55" y2="42.0" stroke="#000" stroke-width="0.9"/>
+<line x1="55" y1="42.0" x2="360" y2="42.0" stroke="#000" stroke-width="0.35" stroke-dasharray="2,3"/>
+<text x="47" y="45.5" text-anchor="end" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">12%</text>
+<text x="16" y="137.0" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="11" transform="rotate(-90 16 137.0)">Dismissal Rate (%)</text>
+<rect x="70.1" y="207.8" width="46" height="24.2" fill="#ffffff" stroke="#000" stroke-width="1.1"/>
+<text x="93.1" y="202.8" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10.5" font-weight="bold">1.53%</text>
+<text x="93.1" y="246" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="9.5">Full + Front</text>
+<text x="93.1" y="257" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="8.5" font-style="italic">(Matched)</text>
+<rect x="146.4" y="73.7" width="46" height="158.3" fill="#111111" stroke="#000" stroke-width="1.1"/>
+<text x="169.4" y="68.7" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10.5" font-weight="bold">10.00%</text>
+<text x="169.4" y="246" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="9.5">Full + Back</text>
+<text x="169.4" y="257" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="8.5" font-style="italic">(Mismatched)</text>
+<rect x="222.6" y="207.0" width="46" height="25.0" fill="#ffffff" stroke="#000" stroke-width="1.1"/>
+<text x="245.6" y="202.0" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10.5" font-weight="bold">1.58%</text>
+<text x="245.6" y="246" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="9.5">Short + Back</text>
+<text x="245.6" y="257" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="8.5" font-style="italic">(Matched)</text>
+<rect x="298.9" y="136.0" width="46" height="96.0" fill="#111111" stroke="#000" stroke-width="1.1"/>
+<text x="321.9" y="131.0" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10.5" font-weight="bold">6.06%</text>
+<text x="321.9" y="246" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="9.5">Short + Front</text>
+<text x="321.9" y="257" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="8.5" font-style="italic">(Mismatched)</text>
+<rect x="242" y="48" width="114" height="36" fill="#fff" stroke="#000" stroke-width="0.6"/>
+<rect x="248" y="54" width="10" height="9" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="263" y="62" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="9">Matched (1.56%)</text>
+<rect x="248" y="69" width="10" height="9" fill="#111" stroke="#000" stroke-width="1"/>
+<text x="263" y="77" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="9">Mismatched (8.60%)</text>
+<text x="587.5" y="22" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="12.5" font-weight="bold" fill="#000">(b) Randomization Check (29 Pace Bowlers)</text>
+<rect x="445" y="42" width="285" height="190" fill="none" stroke="#000" stroke-width="1"/>
+<line x1="445.0" y1="232.0" x2="730.0" y2="42.0" stroke="#000" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="652.6" y="58.3" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="9" font-style="italic">IID diagonal</text>
+<line x1="465.4" y1="232" x2="465.4" y2="236" stroke="#000" stroke-width="0.9"/>
+<line x1="441" y1="218.4" x2="445" y2="218.4" stroke="#000" stroke-width="0.9"/>
+<text x="465.4" y="247" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">0.2</text>
+<text x="438" y="221.9" text-anchor="end" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">0.2</text>
+<line x1="546.8" y1="232" x2="546.8" y2="236" stroke="#000" stroke-width="0.9"/>
+<line x1="441" y1="164.1" x2="445" y2="164.1" stroke="#000" stroke-width="0.9"/>
+<text x="546.8" y="247" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">0.4</text>
+<text x="438" y="167.6" text-anchor="end" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">0.4</text>
+<line x1="628.2" y1="232" x2="628.2" y2="236" stroke="#000" stroke-width="0.9"/>
+<line x1="441" y1="109.9" x2="445" y2="109.9" stroke="#000" stroke-width="0.9"/>
+<text x="628.2" y="247" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">0.6</text>
+<text x="438" y="113.4" text-anchor="end" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">0.6</text>
+<line x1="709.6" y1="232" x2="709.6" y2="236" stroke="#000" stroke-width="0.9"/>
+<line x1="441" y1="55.6" x2="445" y2="55.6" stroke="#000" stroke-width="0.9"/>
+<text x="709.6" y="247" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">0.8</text>
+<text x="438" y="59.1" text-anchor="end" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10">0.8</text>
+<text x="587.5" y="267" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10.5">Pr(Full | Previous Short)</text>
+<text x="410" y="137.0" text-anchor="middle" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="10.5" transform="rotate(-90 410 137.0)">Pr(Full | Previous Full)</text>
+<polygon points="500.4,112.2 496.1,119.8 504.7,119.8" fill="#000000"/>
+<text x="507.4" y="119.5" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="8.8">Starc</text>
+<circle cx="580.8" cy="154.1" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="542.0" cy="162.7" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="541.3" cy="161.4" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="563.2" cy="157.3" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<polygon points="587.5,99.1 583.2,106.7 591.8,106.7" fill="#000000"/>
+<circle cx="494.7" cy="196.7" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="502.7" y="201.7" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="8.8">Wood</text>
+<polygon points="476.8,147.1 472.5,154.7 481.1,154.7" fill="#000000"/>
+<text x="483.8" y="154.4" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="8.8">Stokes</text>
+<circle cx="591.5" cy="123.6" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="581.3" cy="124.5" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="526.8" cy="182.2" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<polygon points="575.5,118.0 571.2,125.5 579.8,125.5" fill="#000000"/>
+<polygon points="540.3,126.3 536.0,133.8 544.6,133.8" fill="#000000"/>
+<circle cx="559.3" cy="128.5" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="638.4" cy="122.4" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="554.3" cy="146.5" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<polygon points="615.4,79.3 611.1,86.8 619.7,86.8" fill="#000000"/>
+<circle cx="514.8" cy="151.5" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="532.0" cy="182.2" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="570.9" cy="158.5" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="663.3" cy="96.7" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="580.0" cy="109.1" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="567.4" cy="153.3" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<polygon points="596.1,84.2 591.8,91.8 600.4,91.8" fill="#000000"/>
+<text x="554.1" y="83.5" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="8.8">Southee</text>
+<polygon points="523.6,123.0 519.3,130.5 527.9,130.5" fill="#000000"/>
+<circle cx="700.6" cy="123.0" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<polygon points="564.5,103.6 560.2,111.1 568.8,111.1" fill="#000000"/>
+<circle cx="603.2" cy="132.9" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<circle cx="562.7" cy="114.4" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="586" y="191" width="138" height="35" fill="#fff" stroke="#000" stroke-width="0.6"/>
+<circle cx="597" cy="202" r="3.5" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="606" y="205" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="8.8">Unpredictable (20/29)</text>
+<polygon points="597,212 593,219 601,219" fill="#000"/>
+<text x="606" y="219" font-family="Libertinus Serif, Georgia, Times New Roman, serif" font-size="8.8">Spell clustering (9/29)</text>
+</svg>

@@ -146,6 +146,14 @@ _Note: Results 1–4 have been formally machine-verified in Lean 4 (`lean/Bowlin
 
 In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by maximizing their own immediate advantage on one ball, but by keeping the batter indifferent between front-foot and back-foot preparation. This yields the central counterintuitive insight: making a surprise full delivery deadlier (raising $beta$ relative to $alpha$) strictly _reduces_ how often the bowler should bowl it in equilibrium. Because being caught on the back foot becomes much costlier, batters shift forward ($q^*$ rises); to stop them from camping on the front foot, the bowler must use the short ball more frequently. Crucially, Result 3 proves the bowler still gains strictly higher equilibrium payoffs ($v'^* < v^*$)—reaping the reward of a better full ball through more effective short balls. Conversely, improving a delivery against prepared batters ($alpha > beta$) raises its equilibrium share.
 
+#v(0.4em)
+#figure(
+  image("fig_theory.svg", width: 100%),
+  caption: text(size: 9pt)[
+    *Theoretical Equilibrium and Comparative Static (Purely Symbolic).* _(a)_ Unique MSNE intersection of Batter's and Bowler's best-response correspondences. _(b)_ As a surprise Full ball becomes deadlier ($beta$ rises with $alpha = 0$), the Batter prepares Front-foot more often ($q^*$ rises) while the Bowler uses Full deliveries less often ($p^*$ falls).
+  ],
+)
+
 #pagebreak()
 
 #heading(numbering: none)[Appendix: Simple Empirical Check & Replication Package]
@@ -197,6 +205,14 @@ _Optional empirical supplement (kept separate from the core 3-page algebraic pap
     [Stokes], [353], [30.0%], [$-1.10$], [0.447], [0.228], [No ($z=+3.93$)],
   )
 ]
+
+#v(0.35em)
+#figure(
+  image("fig_empirical.svg", width: 100%),
+  caption: text(size: 9pt)[
+    *Empirical Evidence from 18 Test Matches (Pace Bowlers).* _(a)_ Dismissal rates jump more than fivefold when the batter is caught on the wrong foot ($z = +4.85, p < 0.001$). _(b)_ Twenty of 29 pace bowlers cluster closely around the dashed 45° IID diagonal ($|z| < 1.96$), consistent with independent mixing.
+  ],
+)
 
 #v(0.25em)
 #block(
