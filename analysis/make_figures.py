@@ -17,61 +17,57 @@ from collections import Counter, defaultdict
 
 
 def write_game_tree_svg(out_path: str):
-    """Purely symbolic B&W extensive-form game tree with simultaneous-move information set."""
-    W, H = 370, 184
+    """Purely symbolic B&W Left-to-Right extensive-form game tree with information set."""
+    W, H = 370, 186
     font = "Libertinus Serif, Georgia, Times New Roman, serif"
 
-    # Node coordinates
-    rx, ry = 185, 26
-    l1x, l1y = 98, 82
-    r1x, r1y = 272, 82
+    # Left-to-Right coordinates
+    rx, ry = 46, 88
+    bx = 152
+    by_top, by_bot = 46, 130
+    lx = 272
     leaves = [
-        (42, 146, "Front", "q", "(-a, a)"),
-        (150, 146, "Back", "1−q", "(-b, b)"),
-        (220, 146, "Front", "q", "(-c, c)"),
-        (328, 146, "Back", "1−q", "(-d, d)"),
+        (by_top, 22, "Front (q)", "(−a, a)"),
+        (by_top, 70, "Back (1−q)", "(−b, b)"),
+        (by_bot, 106, "Front (q)", "(−c, c)"),
+        (by_bot, 154, "Back (1−q)", "(−d, d)"),
     ]
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         # Level 1 branches (Bowler -> Batter)
-        f'<line x1="{rx}" y1="{ry}" x2="{l1x}" y2="{l1y}" stroke="#000" stroke-width="1.3"/>',
-        f'<line x1="{rx}" y1="{ry}" x2="{r1x}" y2="{r1y}" stroke="#000" stroke-width="1.3"/>',
-        # Level 2 branches (Batter -> Terminal payoffs)
-        f'<line x1="{l1x}" y1="{l1y}" x2="{leaves[0][0]}" y2="{leaves[0][1]}" stroke="#000" stroke-width="1.2"/>',
-        f'<line x1="{l1x}" y1="{l1y}" x2="{leaves[1][0]}" y2="{leaves[1][1]}" stroke="#000" stroke-width="1.2"/>',
-        f'<line x1="{r1x}" y1="{r1y}" x2="{leaves[2][0]}" y2="{leaves[2][1]}" stroke="#000" stroke-width="1.2"/>',
-        f'<line x1="{r1x}" y1="{r1y}" x2="{leaves[3][0]}" y2="{leaves[3][1]}" stroke="#000" stroke-width="1.2"/>',
-        # Information set dashed oval enclosing both Batter decision nodes
-        f'<ellipse cx="185" cy="{l1y}" rx="108" ry="15" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="4,3"/>',
+        f'<line x1="{rx}" y1="{ry}" x2="{bx}" y2="{by_top}" stroke="#000" stroke-width="1.3"/>',
+        f'<line x1="{rx}" y1="{ry}" x2="{bx}" y2="{by_bot}" stroke="#000" stroke-width="1.3"/>',
+        # Level 2 branches (Batter -> Terminal leaves)
+        f'<line x1="{bx}" y1="{by_top}" x2="{lx}" y2="{leaves[0][1]}" stroke="#000" stroke-width="1.2"/>',
+        f'<line x1="{bx}" y1="{by_top}" x2="{lx}" y2="{leaves[1][1]}" stroke="#000" stroke-width="1.2"/>',
+        f'<line x1="{bx}" y1="{by_bot}" x2="{lx}" y2="{leaves[2][1]}" stroke="#000" stroke-width="1.2"/>',
+        f'<line x1="{bx}" y1="{by_bot}" x2="{lx}" y2="{leaves[3][1]}" stroke="#000" stroke-width="1.2"/>',
+        # Vertical dashed oval (Simultaneous Information Set enclosing both Batter nodes)
+        f'<ellipse cx="{bx}" cy="88" rx="19" ry="56" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="4,3"/>',
         # Decision nodes
         f'<circle cx="{rx}" cy="{ry}" r="4.0" fill="#000"/>',
-        f'<circle cx="{l1x}" cy="{l1y}" r="3.8" fill="#fff" stroke="#000" stroke-width="1.5"/>',
-        f'<circle cx="{r1x}" cy="{r1y}" r="3.8" fill="#fff" stroke="#000" stroke-width="1.5"/>',
+        f'<circle cx="{bx}" cy="{by_top}" r="3.8" fill="#fff" stroke="#000" stroke-width="1.5"/>',
+        f'<circle cx="{bx}" cy="{by_bot}" r="3.8" fill="#fff" stroke="#000" stroke-width="1.5"/>',
         # Player labels
-        f'<text x="{rx}" y="15" text-anchor="middle" font-family="{font}" font-size="12" font-weight="bold">Bowler</text>',
-        f'<text x="185" y="{l1y + 4}" text-anchor="middle" font-family="{font}" font-size="11.5" font-weight="bold">Batter</text>',
-        # Level 1 action labels
-        f'<text x="128" y="49" text-anchor="end" font-family="{font}" font-size="10.8">Full (<tspan font-style="italic">p</tspan>)</text>',
-        f'<text x="242" y="49" text-anchor="start" font-family="{font}" font-size="10.8">Short (1−<tspan font-style="italic">p</tspan>)</text>',
-        # Level 2 action labels (cleanly clear of slanted edges)
-        f'<text x="58" y="116" text-anchor="end" font-family="{font}" font-size="9.8">Front</text>',
-        f'<text x="54" y="127" text-anchor="end" font-family="{font}" font-size="9.3" font-style="italic">(q)</text>',
-        f'<text x="135" y="116" text-anchor="start" font-family="{font}" font-size="9.8">Back</text>',
-        f'<text x="140" y="127" text-anchor="start" font-family="{font}" font-size="9.3" font-style="italic">(1−q)</text>',
-        f'<text x="235" y="116" text-anchor="end" font-family="{font}" font-size="9.8">Front</text>',
-        f'<text x="230" y="127" text-anchor="end" font-family="{font}" font-size="9.3" font-style="italic">(q)</text>',
-        f'<text x="313" y="116" text-anchor="start" font-family="{font}" font-size="9.8">Back</text>',
-        f'<text x="317" y="127" text-anchor="start" font-family="{font}" font-size="9.3" font-style="italic">(1−q)</text>',
+        f'<text x="{rx - 4}" y="{ry - 12}" text-anchor="middle" font-family="{font}" font-size="11.5" font-weight="bold">Bowler</text>',
+        f'<text x="{bx}" y="92" text-anchor="middle" font-family="{font}" font-size="10.8" font-weight="bold">Batter</text>',
+        # Level 1 branch labels
+        f'<text x="93" y="55" text-anchor="middle" font-family="{font}" font-size="10.3">Full (<tspan font-style="italic">p</tspan>)</text>',
+        f'<text x="90" y="131" text-anchor="middle" font-family="{font}" font-size="10.3">Short (1−<tspan font-style="italic">p</tspan>)</text>',
+        # Level 2 branch labels (cleanly above upper edges, below lower edges)
+        f'<text x="218" y="26" text-anchor="middle" font-family="{font}" font-size="9.6">Front (<tspan font-style="italic">q</tspan>)</text>',
+        f'<text x="216" y="72" text-anchor="middle" font-family="{font}" font-size="9.6">Back (1−<tspan font-style="italic">q</tspan>)</text>',
+        f'<text x="218" y="110" text-anchor="middle" font-family="{font}" font-size="9.6">Front (<tspan font-style="italic">q</tspan>)</text>',
+        f'<text x="216" y="156" text-anchor="middle" font-family="{font}" font-size="9.6">Back (1−<tspan font-style="italic">q</tspan>)</text>',
     ]
 
-    for lx, ly, _, _, pay in leaves:
+    for _, ly, _, pay in leaves:
         parts.append(f'<circle cx="{lx}" cy="{ly}" r="2.5" fill="#000"/>')
-        p_inner = pay.replace("-", "−")
-        parts.append(f'<text x="{lx}" y="{ly + 16}" text-anchor="middle" font-family="{font}" font-size="10.8" font-style="italic">{p_inner}</text>')
+        parts.append(f'<text x="{lx + 9}" y="{ly + 4}" text-anchor="start" font-family="{font}" font-size="11" font-style="italic">{pay}</text>')
 
-    parts.append(f'<text x="185" y="{H - 3}" text-anchor="middle" font-family="{font}" font-size="8.8" font-style="italic">Payoffs: (Bowler, Batter); dashed oval = simultaneous information set</text>')
+    parts.append(f'<text x="185" y="{H - 4}" text-anchor="middle" font-family="{font}" font-size="8.6" font-style="italic">Payoffs: (Bowler, Batter); dashed oval = simultaneous information set</text>')
     parts.append('</svg>')
     with open(out_path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(parts))
