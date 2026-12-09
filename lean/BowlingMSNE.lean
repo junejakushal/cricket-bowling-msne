@@ -2,7 +2,7 @@
 # Formal Verification of Mixed-Strategy Nash Equilibrium in Fast Bowling
 
 Standalone Lean 4 (zero external dependencies; compiles directly with `lean BowlingMSNE.lean`).
-Matches the exact MBA-friendly (a, b, c, d) notation in `paper/term_paper.typ`,
+Matches the exact MBA-friendly (a, b, c, d) notation in `paper/Gr06-GTMBJ25-TermPaper.typ`,
 using pure algebra (zero calculus):
   - a: Batter payoff at (Full, Front)
   - b: Batter payoff at (Full, Back)

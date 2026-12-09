@@ -1,6 +1,6 @@
 # Mixed-Strategy Nash Equilibrium in Fast Bowling: Full vs. Short Deliveries
 
-**Authors:** Aditi Choudhary (`B25059`), Kushal Juneja (`B25079`), Ayush Anand (`B25173`)  
+**Authors (Group 06):** Aditi Choudhary (`B25059`), Kushal Juneja (`B25079`), Ayush Anand (`B25173`)  
 **Faculty Guide:** Prof. Sumit Sarkar (Game Theory, XLRI)
 
 Replication package and formal proofs for the MBA Game Theory term paper examining fast bowlers' length choices (**Full** vs. **Short**) against batters' footwork (**Front foot** vs. **Back foot**) as a simultaneous-move zero-sum game.
@@ -9,8 +9,8 @@ Replication package and formal proofs for the MBA Game Theory term paper examini
 
 | Path | Description |
 |---|---|
-| `paper/term_paper.pdf` | Compiled 4-page print-ready MBA term paper (3-page algebraic model, solution & theory figure + 1-page empirical appendix with figures & QR code) |
-| `paper/term_paper.typ` | Typst source file for the paper |
+| `paper/Gr06-GTMBJ25-TermPaper.pdf` | Compiled 4-page print-ready MBA term paper (3-page algebraic model, solution & figures + 1-page empirical appendix with QR code) |
+| `paper/Gr06-GTMBJ25-TermPaper.typ` | Typst source file for the paper |
 | `lean/BowlingMSNE.lean` | Standalone Lean 4 formal verification of Results 1–4 (zero external dependencies, zero calculus, zero `sorry`) |
 | `analysis/simple_msne_analysis.py` | Pure-Python empirical analysis using only averages, percentages, and standard two-sample $z$-tests |
 | `analysis/make_figures.py` | Pure-Python generator for the black-and-white vector SVG figures (`paper/fig_game_tree.svg`, `paper/fig_theory.svg`, `paper/fig_empirical.svg`) |
@@ -31,5 +31,5 @@ lean lean/BowlingMSNE.lean
 
 ### 3. Recompile the Paper PDF (Typst)
 ```bash
-typst compile --root . paper/term_paper.typ paper/term_paper.pdf
+typst compile --root . paper/Gr06-GTMBJ25-TermPaper.typ paper/Gr06-GTMBJ25-TermPaper.pdf
 ```

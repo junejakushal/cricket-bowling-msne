@@ -38,7 +38,7 @@
   ]
   #v(0.35em)
   #text(size: 9.8pt)[
-    *Submitted by:* Aditi Choudhary (B25059), Kushal Juneja (B25079), Ayush Anand (B25173) \
+    *Submitted by (Group 06):* Aditi Choudhary (B25059), Kushal Juneja (B25079), Ayush Anand (B25173) \
     *Submitted to:* Prof. Sumit Sarkar #h(0.5em) | #h(0.5em) Game Theory Term Paper, XLRI
   ]
 ]
@@ -224,7 +224,7 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
       *Public GitHub Repository & Replication Files*
       #v(0.15em)
       #set text(size: 8.8pt)
-      All cleaned ball-by-ball `.txt` commentary datasets (`cleaned_txt/`), the Python empirical analysis script (`analysis/simple_msne_analysis.py`), the Lean 4 formal proofs (`lean/BowlingMSNE.lean`), and the Typst source (`paper/term_paper.typ`) can be accessed directly either by clicking the link below or by scanning the QR code:
+      All cleaned ball-by-ball `.txt` commentary datasets (`cleaned_txt/`), the Python empirical analysis script (`analysis/simple_msne_analysis.py`), the Lean 4 formal proofs (`lean/BowlingMSNE.lean`), and the Typst source (`paper/Gr06-GTMBJ25-TermPaper.typ`) can be accessed directly either by clicking the link below or by scanning the QR code:
       #v(0.2em)
       #link("https://github.com/junejakushal/cricket-bowling-msne")[https://github.com/junejakushal/cricket-bowling-msne]
     ],
