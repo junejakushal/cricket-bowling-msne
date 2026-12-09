@@ -121,12 +121,12 @@ Thus the Bowler's best response is $p = 0$ if $q > q^*$, $p = 1$ if $q < q^*$, a
 
 _Step 3 (Game Value)._ Substituting $p = p^*$ into $U_"Batter"$ gives $v^* = p^* b + (1 - p^*) d = (a d - b c) / D$ (and Bowler payoff $-v^*$). #h(1fr) $qed$
 
-*Result 3 (Counterintuitive Effectiveness Effect — Pure Algebra).* _Suppose the Bowler improves their Full delivery so that the Batter's payoff drops by $alpha >= 0$ when prepared ($a' = a - alpha$) and by $beta >= 0$ when caught back ($b' = b - beta$), while $c$ and $d$ remain unchanged (preserving A1–A4, so $D' = D + (beta - alpha) > 0$). Then:_
+*Result 3 (Counterintuitive Effectiveness Effect).* _Suppose the Bowler improves their Full delivery so that the Batter's payoff drops by $alpha >= 0$ when prepared ($a' = a - alpha$) and by $beta >= 0$ when caught back ($b' = b - beta$), while $c$ and $d$ remain unchanged (preserving A1–A4, so $D' = D + (beta - alpha) > 0$). Then:_
 1. $p'^* < p^* <==> beta > alpha$.
 2. _If $alpha = 0$ and $beta > 0$ (pure surprise improvement), then $q'^* > q^*$._
 3. _Whenever $alpha, beta >= 0$ with $alpha + beta > 0$, we have $v'^* < v^*$ (the Bowler strictly gains overall)._
 
-*Proof.* Subtracting equilibrium expressions directly (without calculus):
+*Proof.* Subtracting equilibrium expressions directly:
 1. Since $d - c > 0$ and $D D' > 0$:
    $ p'^* - p^* = (d - c) / D' - (d - c) / D = ((d - c)(D - D')) / (D D') = -((d - c)(beta - alpha)) / (D D'). $
    Hence $p'^* - p^* < 0 <==> beta - alpha > 0 <==> beta > alpha$.
