@@ -13,7 +13,7 @@ Replication package and formal proofs for the MBA Game Theory term paper examini
 | `paper/term_paper.typ` | Typst source file for the paper |
 | `lean/BowlingMSNE.lean` | Standalone Lean 4 formal verification of Results 1–4 (zero external dependencies, zero calculus, zero `sorry`) |
 | `analysis/simple_msne_analysis.py` | Pure-Python empirical analysis using only averages, percentages, and standard two-sample $z$-tests |
-| `analysis/make_figures.py` | Pure-Python generator for the black-and-white vector SVG figures (`paper/fig_theory.svg`, `paper/fig_empirical.svg`) |
+| `analysis/make_figures.py` | Pure-Python generator for the black-and-white vector SVG figures (`paper/fig_game_tree.svg`, `paper/fig_theory.svg`, `paper/fig_empirical.svg`) |
 | `cleaned_txt/` | Cleaned ESPNcricinfo ball-by-ball commentary for 18 international Test matches (34,464 deliveries) |
 
 ## Quick Reproduction

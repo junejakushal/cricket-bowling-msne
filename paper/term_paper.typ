@@ -1,20 +1,20 @@
 #set page(
   paper: "a4",
-  margin: (x: 0.9in, y: 0.85in),
+  margin: (x: 0.85in, y: 0.74in),
   numbering: "1",
   number-align: center,
 )
 
 #set text(
   font: "Libertinus Serif",
-  size: 10.5pt,
+  size: 10.3pt,
   fill: black,
 )
 
 #set par(
   justify: true,
-  leading: 0.62em,
-  spacing: 0.85em,
+  leading: 0.58em,
+  spacing: 0.72em,
 )
 
 #set heading(numbering: "1.")
@@ -63,19 +63,32 @@ Each outcome combines expected runs scored ($r >= 0$) and dismissal probability 
 $ "Batter's Payoff" = r - V w $
 where $V > 0$ is the match-context run-equivalent value of a wicket. Because cricket is strictly competitive on each delivery, the game is *zero-sum*: the Bowler's payoff is the negative of the Batter's payoff (the Batter maximizes expected net runs; the Bowler minimizes them).
 
-Let the four symbolic net payoffs to the Batter be $a, b, c, d$, where $a = r_a - V w_a$ and $d = r_d - V w_d$ denote *matched* outcomes (batter anticipates the length correctly), while $b = r_b - V w_b$ and $c = r_c - V w_c$ denote *mismatched* outcomes (batter is caught on the wrong foot):
+Let the four symbolic net payoffs to the Batter be $a, b, c, d$, where $a = r_a - V w_a$ and $d = r_d - V w_d$ denote *matched* outcomes (batter anticipates the length correctly), while $b = r_b - V w_b$ and $c = r_c - V w_c$ denote *mismatched* outcomes (batter is caught on the wrong foot). Both the normal-form payoff matrix and the equivalent extensive-form game tree (with a dashed information set reflecting simultaneous choice) are shown below:
 
-#align(center)[
-  #table(
-    columns: (auto, 115pt, 115pt),
-    align: center + horizon,
-    inset: 6.5pt,
-    stroke: 0.5pt + black,
-    [*Bowler #sym.backslash Batter*], [*Front foot* (prob $q$)], [*Back foot* (prob $1 - q$)],
-    [*Full* (prob $p$)], [$(-a, space a)$], [$(-b, space b)$],
-    [*Short* (prob $1 - p$)], [$(-c, space c)$], [$(-d, space d)$],
-  )
-]
+#grid(
+  columns: (1fr, 1.15fr),
+  gutter: 10pt,
+  align: (center + horizon, center + horizon),
+  [
+    #table(
+      columns: (auto, auto, auto),
+      align: center + horizon,
+      inset: 5.5pt,
+      stroke: 0.5pt + black,
+      [*Bowler #sym.backslash Batter*], [*Front* ($q$)], [*Back* ($1 - q$)],
+      [*Full* ($p$)], [$(-a, space a)$], [$(-b, space b)$],
+      [*Short* ($1 - p$)], [$(-c, space c)$], [$(-d, space d)$],
+    )
+    #v(0.2em)
+    #text(size: 8.5pt)[_(a) Normal-form payoff matrix_]
+  ],
+  [
+    #figure(
+      image("fig_game_tree.svg", width: 95%),
+      caption: text(size: 8.5pt)[*Extensive-Form Game Tree.*],
+    )
+  ],
+)
 
 == Expected Payoffs, Equilibrium Concept, and Core Assumptions
 
