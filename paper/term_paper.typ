@@ -158,8 +158,6 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
 
 #heading(numbering: none)[Appendix: Simple Empirical Check & Replication Package]
 
-_Optional empirical supplement (kept separate from the core 3-page algebraic paper). All checks use only sample averages, percentages, and the standard two-sample $z$-test ($|z| >= 1.96$ for 5% significance) via `analysis/simple_msne_analysis.py`._
-
 *Dataset.* We parsed 18 international Test matches from ESPNcricinfo ball-by-ball commentary (`cleaned_txt/`, 34,464 deliveries). Filtering out spinners yields 22,207 pace-bowler deliveries across 32 fast bowlers, of which *9,968* are clearly described by length: *4,774 Full (47.9%)* and *5,194 Short (52.1%)*.
 
 *Check 1 — Matching-Pennies Payoff Ordering ($V = 25$ runs/wicket).* Restricting to deliveries where commentary explicitly notes both length and batter footwork ($n = 1,892$):
