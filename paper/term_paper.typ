@@ -61,7 +61,7 @@ Consider a single delivery between two rational players: a *Bowler* and a *Batte
 
 Each outcome combines expected runs scored ($r >= 0$) and dismissal probability ($w in (0, 1)$) into a single net run-equivalent payoff for the Batter:
 $ "Batter's Payoff" = r - V w $
-where $V > 0$ is the match-context run-equivalent value of a wicket (larger early in an innings or in Test matches; smaller when wickets are less scarce). Because cricket is strictly competitive on each delivery, the game is *zero-sum*: the Bowler's payoff is the negative of the Batter's payoff (the Batter maximizes expected net runs; the Bowler minimizes them).
+where $V > 0$ is the match-context run-equivalent value of a wicket. Because cricket is strictly competitive on each delivery, the game is *zero-sum*: the Bowler's payoff is the negative of the Batter's payoff (the Batter maximizes expected net runs; the Bowler minimizes them).
 
 Let the four symbolic net payoffs to the Batter be $a, b, c, d$, where $a = r_a - V w_a$ and $d = r_d - V w_d$ denote *matched* outcomes (batter anticipates the length correctly), while $b = r_b - V w_b$ and $c = r_c - V w_c$ denote *mismatched* outcomes (batter is caught on the wrong foot):
 
