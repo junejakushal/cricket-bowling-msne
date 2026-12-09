@@ -17,103 +17,40 @@ from collections import Counter, defaultdict
 
 
 def write_theory_svg(out_path: str):
-    """Purely symbolic 2-panel B&W academic figure (no numeric axis ticks)."""
-    W, H = 760, 295
+    """Purely symbolic single-panel B&W Best-Response & MSNE figure."""
+    W, H = 390, 285
     font = "Libertinus Serif, Georgia, Times New Roman, serif"
 
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-        '<rect width="100%" height="100%" fill="#ffffff"/>',
-        '<defs>',
-        '  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
-        '    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#000000"/>',
-        '  </marker>',
-        '</defs>',
-    ]
-
-    # ---------- Panel (a): Best-Response Correspondences ----------
-    ax0, ay0, aw, ah = 62, 42, 270, 195
-    # Coordinate helpers: p in [0,1] -> x, q in [0,1] -> y
+    ax0, ay0, aw, ah = 65, 38, 290, 195
     def px(p): return ax0 + p * aw
     def py(q): return ay0 + (1.0 - q) * ah
 
     p_star, q_star = 0.36, 0.58
 
-    parts += [
-        f'<text x="{ax0 + aw/2}" y="22" text-anchor="middle" font-family="{font}" font-size="13" font-weight="bold" fill="#000">(a) Best Responses &amp; Unique MSNE</text>',
-        # Axes frame
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        f'<text x="{ax0 + aw/2}" y="20" text-anchor="middle" font-family="{font}" font-size="13" font-weight="bold" fill="#000">Best Responses &amp; Unique MSNE</text>',
         f'<rect x="{ax0}" y="{ay0}" width="{aw}" height="{ah}" fill="none" stroke="#000" stroke-width="1"/>',
-        # Origin / 1 ticks
         f'<text x="{ax0}" y="{ay0+ah+16}" text-anchor="middle" font-family="{font}" font-size="11">0</text>',
         f'<text x="{ax0+aw}" y="{ay0+ah+16}" text-anchor="middle" font-family="{font}" font-size="11">1</text>',
         f'<text x="{ax0-10}" y="{ay0+ah+4}" text-anchor="end" font-family="{font}" font-size="11">0</text>',
         f'<text x="{ax0-10}" y="{ay0+5}" text-anchor="end" font-family="{font}" font-size="11">1</text>',
-        # p* and q* ticks
         f'<text x="{px(p_star):.1f}" y="{ay0+ah+16}" text-anchor="middle" font-family="{font}" font-size="12" font-style="italic">p*</text>',
         f'<text x="{ax0-10}" y="{py(q_star)+4:.1f}" text-anchor="end" font-family="{font}" font-size="12" font-style="italic">q*</text>',
-        # Axis titles
         f'<text x="{ax0 + aw/2}" y="{ay0+ah+36}" text-anchor="middle" font-family="{font}" font-size="11.5">Bowler: Pr(Full) = <tspan font-style="italic">p</tspan></text>',
-        f'<text x="18" y="{ay0 + ah/2}" text-anchor="middle" font-family="{font}" font-size="11.5" transform="rotate(-90 18 {ay0 + ah/2})">Batter: Pr(Front) = <tspan font-style="italic">q</tspan></text>',
-        # Batter BR(p): solid thick black step function (q=0 for p<p*, vertical at p*, q=1 for p>p*)
+        f'<text x="20" y="{ay0 + ah/2}" text-anchor="middle" font-family="{font}" font-size="11.5" transform="rotate(-90 20 {ay0 + ah/2})">Batter: Pr(Front) = <tspan font-style="italic">q</tspan></text>',
+        # Batter BR(p): solid thick black step function
         f'<polyline fill="none" stroke="#000" stroke-width="2.4" points="{px(0):.1f},{py(0):.1f} {px(p_star):.1f},{py(0):.1f} {px(p_star):.1f},{py(1):.1f} {px(1):.1f},{py(1):.1f}"/>',
-        # Bowler BR(q): dashed black step function (p=1 for q<q*, horizontal at q*, p=0 for q>q*)
+        # Bowler BR(q): dashed black step function
         f'<polyline fill="none" stroke="#000" stroke-width="2.0" stroke-dasharray="6,4" points="{px(1):.1f},{py(0):.1f} {px(1):.1f},{py(q_star):.1f} {px(0):.1f},{py(q_star):.1f} {px(0):.1f},{py(1):.1f}"/>',
         # Equilibrium point
         f'<circle cx="{px(p_star):.1f}" cy="{py(q_star):.1f}" r="4.8" fill="#000"/>',
         f'<text x="{px(p_star)+9:.1f}" y="{py(q_star)-8:.1f}" font-family="{font}" font-size="11.5" font-weight="bold">MSNE (<tspan font-style="italic">p*</tspan>, <tspan font-style="italic">q*</tspan>)</text>',
-        # Clean inline curve labels
-        f'<text x="{px(0.67):.1f}" y="{py(0.90):.1f}" font-family="{font}" font-size="10">Batter BR (solid)</text>',
-        f'<text x="{px(0.55):.1f}" y="{py(q_star)+15:.1f}" font-family="{font}" font-size="10">Bowler BR (dashed)</text>',
+        f'<text x="{px(0.67):.1f}" y="{py(0.90):.1f}" font-family="{font}" font-size="10.2">Batter BR (solid)</text>',
+        f'<text x="{px(0.55):.1f}" y="{py(q_star)+15:.1f}" font-family="{font}" font-size="10.2">Bowler BR (dashed)</text>',
+        '</svg>',
     ]
-
-    # ---------- Panel (b): Counterintuitive Shift as beta increases (alpha = 0) ----------
-    bx0, by0, bw, bh = 445, 42, 285, 195
-    def bx(t): return bx0 + t * bw
-    def by(v): return by0 + (1.0 - v) * bh
-
-    # Symbolic curve shape: a=1, b=0, c=0, d=1 -> D=2, p*=1/(2+beta), q*=(1+beta)/(2+beta)
-    pts_p, pts_q = [], []
-    b_max = 3.0
-    for i in range(61):
-        t = i / 60.0
-        beta = t * b_max
-        p_v = 1.0 / (2.0 + beta)
-        q_v = (1.0 + beta) / (2.0 + beta)
-        pts_p.append(f"{bx(t):.1f},{by(p_v):.1f}")
-        pts_q.append(f"{bx(t):.1f},{by(q_v):.1f}")
-
-    # Initial point (beta=0) and improved point (beta=1.8 -> t=0.6)
-    t0, t1 = 0.0, 0.6
-    p0, q0 = 0.5, 0.5
-    p1, q1 = 1.0 / 3.8, 2.8 / 3.8
-
-    parts += [
-        f'<text x="{bx0 + bw/2}" y="22" text-anchor="middle" font-family="{font}" font-size="13" font-weight="bold" fill="#000">(b) Counterintuitive Effect (Result 3, <tspan font-style="italic">α</tspan> = 0)</text>',
-        f'<rect x="{bx0}" y="{by0}" width="{bw}" height="{bh}" fill="none" stroke="#000" stroke-width="1"/>',
-        f'<text x="{bx0-10}" y="{by0+bh+4}" text-anchor="end" font-family="{font}" font-size="11">0</text>',
-        f'<text x="{bx0-10}" y="{by0+5}" text-anchor="end" font-family="{font}" font-size="11">1</text>',
-        f'<text x="{bx0}" y="{by0+bh+16}" text-anchor="middle" font-family="{font}" font-size="11">0</text>',
-        f'<text x="{bx0+bw/2}" y="{by0+bh+36}" text-anchor="middle" font-family="{font}" font-size="11.5">Surprise Full-Ball Improvement (<tspan font-style="italic">β</tspan> ↑)</text>',
-        f'<text x="{bx0-34}" y="{by0 + bh/2}" text-anchor="middle" font-family="{font}" font-size="11.5" transform="rotate(-90 {bx0-34} {by0 + bh/2})">Equilibrium Probability</text>',
-        # Subtle vertical guide at beta > 0
-        f'<line x1="{bx(t1):.1f}" y1="{by0}" x2="{bx(t1):.1f}" y2="{by0+bh}" stroke="#000" stroke-width="0.7" stroke-dasharray="2,3"/>',
-        f'<text x="{bx(t1):.1f}" y="{by0+bh+16}" text-anchor="middle" font-family="{font}" font-size="11" font-style="italic">β &gt; 0</text>',
-        # Curves: p*(beta) solid black, q*(beta) dashed black
-        f'<polyline fill="none" stroke="#000" stroke-width="2.4" points="{" ".join(pts_p)}"/>',
-        f'<polyline fill="none" stroke="#000" stroke-width="2.0" stroke-dasharray="6,4" points="{" ".join(pts_q)}"/>',
-        # Dots at t0 and t1
-        f'<circle cx="{bx(t0):.1f}" cy="{by(p0):.1f}" r="3.6" fill="#fff" stroke="#000" stroke-width="1.5"/>',
-        f'<circle cx="{bx(t1):.1f}" cy="{by(p1):.1f}" r="4.2" fill="#000"/>',
-        f'<circle cx="{bx(t1):.1f}" cy="{by(q1):.1f}" r="4.2" fill="#fff" stroke="#000" stroke-width="1.8"/>',
-        # Directional annotations (cleanly left of the beta > 0 vertical guide)
-        f'<text x="{bx(0.30):.1f}" y="{by(0.86):.1f}" text-anchor="middle" font-family="{font}" font-size="10.8" font-weight="bold">Batter <tspan font-style="italic">q*</tspan> rises (shifts Front)</text>',
-        f'<text x="{bx(0.30):.1f}" y="{by(0.11):.1f}" text-anchor="middle" font-family="{font}" font-size="10.8" font-weight="bold">Bowler <tspan font-style="italic">p*</tspan> falls (fewer Full)</text>',
-        # Small arrows emphasizing direction
-        f'<line x1="{bx(0.76):.1f}" y1="{by(0.71):.1f}" x2="{bx(0.88):.1f}" y2="{by(0.76):.1f}" stroke="#000" stroke-width="1.2" marker-end="url(#arr)"/>',
-        f'<line x1="{bx(0.76):.1f}" y1="{by(0.28):.1f}" x2="{bx(0.88):.1f}" y2="{by(0.23):.1f}" stroke="#000" stroke-width="1.2" marker-end="url(#arr)"/>',
-    ]
-
-    parts.append('</svg>')
     with open(out_path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(parts))
 

@@ -148,9 +148,9 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
 
 #v(0.4em)
 #figure(
-  image("fig_theory.svg", width: 100%),
+  image("fig_theory.svg", width: 58%),
   caption: text(size: 9pt)[
-    *Theoretical Equilibrium and Comparative Static (Purely Symbolic).* _(a)_ Unique MSNE intersection of Batter's and Bowler's best-response correspondences. _(b)_ As a surprise Full ball becomes deadlier ($beta$ rises with $alpha = 0$), the Batter prepares Front-foot more often ($q^*$ rises) while the Bowler uses Full deliveries less often ($p^*$ falls).
+    *Best-Response Correspondences and Unique MSNE.* The Batter's best-response curve (solid) and Bowler's best-response curve (dashed) intersect at the unique interior mixed-strategy Nash equilibrium $(p^*, q^*)$.
   ],
 )
 
