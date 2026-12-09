@@ -140,8 +140,6 @@ _Step 3 (Game Value)._ Substituting $p = p^*$ into $U_"Batter"$ gives $v^* = p^*
 *Result 4 (Effect of Match Context / Wicket Value $V$).* _Writing $a - b = R_F + V W_F$ and $d - c = R_S + V W_S$ (where $R_F = r_a - r_b, R_S = r_d - r_c$ are run gains of guessing right and $W_F = w_b - w_a, W_S = w_c - w_d$ are extra wicket risks of guessing wrong), raising the wicket value from $V$ to $V' > V$ raises $p^*$ if and only if $W_S R_F > W_F R_S$:_
 $ p^*(V') - p^*(V) = ((V' - V)(W_S R_F - W_F R_S)) / (D(V') D(V)). $
 
-_Note: Results 1–4 have been formally machine-verified in Lean 4 (`lean/BowlingMSNE.lean`)._
-
 = Interpretation of the Results
 
 In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by maximizing their own immediate advantage on one ball, but by keeping the batter indifferent between front-foot and back-foot preparation. This yields the central counterintuitive insight: making a surprise full delivery deadlier (raising $beta$ relative to $alpha$) strictly _reduces_ how often the bowler should bowl it in equilibrium. Because being caught on the back foot becomes much costlier, batters shift forward ($q^*$ rises); to stop them from camping on the front foot, the bowler must use the short ball more frequently. Crucially, Result 3 proves the bowler still gains strictly higher equilibrium payoffs ($v'^* < v^*$)—reaping the reward of a better full ball through more effective short balls. Conversely, improving a delivery against prepared batters ($alpha > beta$) raises its equilibrium share.
@@ -156,6 +154,10 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
 
 #pagebreak()
 
+#[
+#set text(size: 9.7pt)
+#set par(spacing: 0.58em, leading: 0.54em)
+
 #heading(numbering: none)[Appendix: Simple Empirical Check & Replication Package]
 
 *Dataset.* We parsed 18 international Test matches from ESPNcricinfo ball-by-ball commentary (`cleaned_txt/`, 34,464 deliveries). Filtering out spinners yields 22,207 pace-bowler deliveries across 32 fast bowlers, of which *9,968* are clearly described by length: *4,774 Full (47.9%)* and *5,194 Short (52.1%)*.
@@ -166,7 +168,7 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
   #table(
     columns: (auto, auto, auto, auto, auto, auto),
     align: (left, center, right, right, right, right),
-    inset: 5pt,
+    inset: 4.2pt,
     stroke: 0.5pt + black,
     [*Cell (Bowler, Batter)*], [*Symbol*], [*Balls ($n$)*], [*Runs/Ball ($r$)*], [*Wicket % ($w$)*], [*Net $r - 25 w$*],
     [(Full, Front)], [$a$], [850], [0.875], [1.53%], [$+0.493$],
@@ -187,36 +189,19 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
 - Testing whether the probability of bowling Full changes after a previous Full ball vs. a previous Short ball within the same spell, *20 of 29 pace bowlers (69.0%)* satisfy $|z| < 1.96$ (consistent with independent mixing)—including Anderson ($z = +1.07$), Cummins ($z = +0.37$), Wood ($z = +0.17$), Broad ($z = +1.14$), and Hazlewood ($z = -0.87$).
 - The remaining 9 bowlers (e.g., Starc $z = +6.74$, Stokes $z = +3.93$) show positive clustering ($z > +1.96$), reflecting multi-ball tactical plans (short-ball barrages or new-ball swing spells) rather than predictable alternation.
 
-#align(center)[
-  #table(
-    columns: (auto, auto, auto, auto, auto, auto, auto),
-    align: (left, right, right, right, right, right, center),
-    inset: 4.5pt,
-    stroke: 0.5pt + black,
-    [*Selected Bowler*], [*$N$*], [*Full %*], [*$z$(Payoff Eq.)*], [*$Pr("Full"|"Full")$*], [*$Pr("Full"|"Short")$*], [*Unpredictable?*],
-    [Anderson], [833], [52.0%], [$+0.26$], [0.549], [0.510], [Yes ($z=+1.07$)],
-    [Cummins], [517], [39.3%], [$+1.79$], [0.405], [0.388], [Yes ($z=+0.37$)],
-    [Wood], [497], [27.8%], [$+0.98$], [0.280], [0.272], [Yes ($z=+0.17$)],
-    [Broad], [392], [53.1%], [$-0.32$], [0.546], [0.485], [Yes ($z=+1.14$)],
-    [Hazlewood], [381], [47.0%], [$+0.70$], [0.437], [0.484], [Yes ($z=-0.87$)],
-    [Starc], [597], [40.7%], [$+0.88$], [0.575], [0.286], [No ($z=+6.74$)],
-    [Stokes], [353], [30.0%], [$-1.10$], [0.447], [0.228], [No ($z=+3.93$)],
-  )
-]
-
-#v(0.35em)
+#v(0.15em)
 #figure(
-  image("fig_empirical.svg", width: 100%),
-  caption: text(size: 9pt)[
+  image("fig_empirical.svg", width: 88%),
+  caption: text(size: 8.5pt)[
     *Empirical Evidence from 18 Test Matches (Pace Bowlers).* _(a)_ Dismissal rates jump more than fivefold when the batter is caught on the wrong foot ($z = +4.85, p < 0.001$). _(b)_ Twenty of 29 pace bowlers cluster closely around the dashed 45° IID diagonal ($|z| < 1.96$), consistent with independent mixing.
   ],
 )
 
-#v(0.25em)
+#v(0.2em)
 #block(
   width: 100%,
   stroke: 0.5pt + black,
-  inset: 8pt,
+  inset: 6.5pt,
 )[
   #grid(
     columns: (1fr, auto),
@@ -224,16 +209,17 @@ In equilibrium, a fast bowler's mixing probability $p^*$ is determined not by ma
     align: (left + horizon, center + horizon),
     [
       *Public GitHub Repository & Replication Files*
-      #v(0.2em)
-      #set text(size: 9pt)
+      #v(0.15em)
+      #set text(size: 8.8pt)
       All cleaned ball-by-ball `.txt` commentary datasets (`cleaned_txt/`), the Python empirical analysis script (`analysis/simple_msne_analysis.py`), the Lean 4 formal proofs (`lean/BowlingMSNE.lean`), and the Typst source (`paper/term_paper.typ`) can be accessed directly either by clicking the link below or by scanning the QR code:
-      #v(0.25em)
+      #v(0.2em)
       #link("https://github.com/junejakushal/cricket-bowling-msne")[https://github.com/junejakushal/cricket-bowling-msne]
     ],
     [
-      #image("repo_qr.svg", width: 2.1cm)
+      #image("repo_qr.svg", width: 1.85cm)
       #v(-0.15em)
-      #text(size: 7.5pt)[Scan for GitHub Repo]
+      #text(size: 7.2pt)[Scan for GitHub Repo]
     ],
   )
+]
 ]

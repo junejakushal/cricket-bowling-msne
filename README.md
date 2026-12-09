@@ -9,7 +9,7 @@ Replication package and formal proofs for the MBA Game Theory term paper examini
 
 | Path | Description |
 |---|---|
-| `paper/term_paper.pdf` | Compiled 5-page print-ready MBA term paper (3-page algebraic model, solution & theory figure + 2-page empirical appendix with figures & QR code) |
+| `paper/term_paper.pdf` | Compiled 4-page print-ready MBA term paper (3-page algebraic model, solution & theory figure + 1-page empirical appendix with figures & QR code) |
 | `paper/term_paper.typ` | Typst source file for the paper |
 | `lean/BowlingMSNE.lean` | Standalone Lean 4 formal verification of Results 1–4 (zero external dependencies, zero calculus, zero `sorry`) |
 | `analysis/simple_msne_analysis.py` | Pure-Python empirical analysis using only averages, percentages, and standard two-sample $z$-tests |
